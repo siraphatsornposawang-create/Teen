@@ -1,0 +1,637 @@
+
+
+<!doctype html>
+<html lang="en">
+<head>
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-141273408-1"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'UA-141273408-1');
+    </script>
+    <meta charset="utf-8">
+    <title>Thai League</title>
+
+    <script>
+        function isIOS()
+        {
+            var iOS = !!navigator.platform && /iPad|iPhone|iPod/.test(navigator.platform);
+            return iOS;
+        }
+
+        function iOSVersion()
+        {
+            if (window.MSStream)
+            {
+                // There is some iOS in Windows Phone...
+                // https://msdn.microsoft.com/en-us/library/hh869301(v=vs.85).aspx
+                return 0;
+            }
+            var match = (navigator.appVersion).match(/OS (\d+)_(\d+)_?(\d+)?/),
+                version;
+
+            if (match !== undefined && match !== null)
+            {
+                version = [
+                    parseInt(match[1], 10),
+                    parseInt(match[2], 10),
+                    parseInt(match[3] || 0, 10)
+                ];
+                return parseFloat(version.join('.'));
+            }
+
+            return 0;
+        }
+
+        function isChrome() {
+            return navigator.userAgent.match(/Chrom(e|ium)\/([0-9]+)\./);
+        }
+
+        function chromeVersion() {
+            var raw = navigator.userAgent.match(/Chrom(e|ium)\/([0-9]+)\./);
+
+            return raw ? parseInt(raw[2], 10) : false;
+        }
+
+        function isIE() {
+            var msie = navigator.userAgent.indexOf("MSIE ");
+
+            return msie > 0 || !!navigator.userAgent.match(/Trident.*rv\:11\./)
+        }
+
+        function IEVersion() {
+            var ua = window.navigator.userAgent;
+            var msie = ua.indexOf("MSIE ");
+
+            var version = parseInt(ua.substring(msie + 5, ua.indexOf(".", msie)));
+
+            return version;
+        }
+
+        function isvalidBrowser() {
+            var error = "";
+            var downloadChromeWhenClickOK = true;
+
+            if (isIE()) {
+                error = "To use this website, you must use Google Chrome version 64 or later.";
+            }
+            else if (isIOS())
+            {
+                if (iOSVersion() < 11)// If another browser, return 0
+                    error = "To use this website, you must use iOS 11 or later.";
+
+                downloadChromeWhenClickOK = false;
+            }
+            else if (isChrome()) {
+                if (chromeVersion() < 64)
+                    error = "To use this website, you must use Google Chrome version 64 or later.";
+            }
+
+            if (error != "") {
+                if (downloadChromeWhenClickOK)
+                    error += "\n\nClick OK to download Google Chrome";
+
+                alert(error);
+
+                if (downloadChromeWhenClickOK)
+                    window.location.replace("https://www.google.com/chrome");
+                else
+                    window.location.replace("about:blank");
+            }
+        }
+
+        isvalidBrowser();
+    </script>
+
+    <script type="text/javascript" src="/static/scripts/jquery.min.4b57cf46dc8c.js"></script>
+    <script type="text/javascript" src="/static/scripts/js.cookie.min.14e9f9173c4b.js"></script>
+    <script type="text/javascript" src="/static/scripts/competitiondropdown.b105e1dcbc35.js"></script>
+    <script type="text/javascript" src="/static/scripts/svg-inject.min.ae60670a20f0.js"></script>
+    <script type="text/javascript" src="/static/scripts/moment.min.761502841c03.js"></script>
+    <script type="text/javascript" src="/static/scripts/filters.ce7dcd9fc3a5.js"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="shortcut icon" type="image/png" href="/static/assets/img/toyota_favicon.7ee1e42a5d1c.png"/>
+
+    <link href="https://fonts.googleapis.com/css?family=Poppins:400,500,600,700" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Mitr:400,600&amp;subset=thai" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Prompt&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
+
+    <link rel="stylesheet" href="/static/styles/default-theme.1415794ed9f2.css">
+
+    <link rel="stylesheet" href="/static/styles/header.7fea1177fa3c.css">
+    <link rel="stylesheet" href="/static/styles/main.dbc8a55fd37d.css">
+    <link rel="stylesheet" href="/static/styles/footer.9905fb30ebe9.css">
+    
+    
+
+
+  <link rel="stylesheet" href="/static/styles/post.bb27f9823504.css">
+
+
+</head>
+<body style="display:none" class="default-theme">
+    <div class="landing-page" style="display: none"></div>
+
+
+<header class="header-container">
+    <div class="logo">
+        <a href="/">
+            <div style="background-image: url(/static/assets/img/logo-thaileague-1.3c1bf8ff5690.png); background-repeat: no-repeat; background-size: contain;"
+                alt="logo" class="logo-img">
+            </div>
+        </a>
+        <div class="socials">
+            <a href="https://twitter.com/thaileague" target="_blank"><img
+                    src="/static/assets/img/twitter-red.9c21cdea58eb.svg" class="svg-primary" onload="SVGInject(this)"
+                    alt="twitter"></a>
+            <a href="https://www.facebook.com/Thaileague1Official/" target="_blank"><img
+                    src="/static/assets/img/facebook-red.af44437d938b.svg" class="svg-primary" onload="SVGInject(this)"
+                    alt="facebook"></a>
+            <a href="https://www.youtube.com/channel/UCHTEwXoFZY8BZTGskr53zSQ/featured" target="_blank"><img
+                    src="/static/assets/img/youtube-red.816eff418ea8.svg" class="svg-primary" onload="SVGInject(this)"
+                    alt="youtube"></a>
+            <a href="https://www.instagram.com/thaileague/" target="_blank"><img
+                    src="/static/assets/img/instagram-red.fc014f01e9f5.svg" class="svg-primary" onload="SVGInject(this)"
+                    alt="instagram"></a>
+        </div>
+    </div>
+    <div class="clubs">
+        <div class="lang">
+            <img src="/static/assets/img/icon-globe.6813d0cfd26d.svg" class="svg-secondary" onload="SVGInject(this)"
+                alt="globe">
+            <p>EN</p>
+            <img src="/static/assets/img/icon-arrow-down.8475cfdb1494.svg" class="svg-secondary" onload="SVGInject(this)"
+                alt="arrow-down">
+        </div>
+    </div>
+    <div class="nav-bar">
+        <div class="bg"></div>
+        <nav>
+            <div class="nav-item">
+                <a href="/">
+                    Home
+                    <div class="link-underline"></div>
+                </a>
+            </div>
+            <div class="nav-item angular-redirects">
+                <a class="fixtures">
+                    Fixtures
+                    <div class="link-underline"></div>
+                </a>
+            </div>
+            <div class="nav-item angular-redirects">
+                <a class="results">
+                    Results
+                    <div class="link-underline"></div>
+                </a>
+            </div>
+            <div class="nav-item angular-redirects nav-item-tables">
+                <a class="standings">
+                    Standings
+                    <div class="link-underline"></div>
+                </a>
+            </div>
+            <div class="nav-item nav-item-clubs toggle-dropdown">
+                <div class="dropdown-label">
+                    <a>Clubs
+                        <div class="link-underline"></div>
+                    </a>
+                </div>
+                <div class="triangle"></div>
+                <div class="dropdown">
+                    <!--div class="filters" -->
+                    <div class="filter-container">
+
+                        <div class="filter season">
+                            <p class="select-label">Filter by Season</p>
+                            <select id="clubs-season-filter"></select>
+                        </div>
+
+                        <div class="filter club">
+                            <p class="select-label">League</p>
+                            <select id="clubs-league-filter"></select>
+                        </div>
+                        <div class="filter region">
+                            <p class="select-label">Filter by Region</p>
+                            <select id="clubs-region-filter"></select>
+                        </div>
+                    </div>
+                    <!--/div -->
+                    <div class="clubs-dropdown"></div>
+                </div>
+            </div>
+            <div class="nav-item">
+                <a href="https://www.wecomics.in.th/comics/13394/%E0%B9%84%E0%B8%97%E0%B8%A2%E0%B8%A5%E0%B8%B5%E0%B8%81-%E0%B9%81%E0%B8%9A%E0%B8%97%E0%B9%80%E0%B8%97%E0%B8%B4%E0%B8%A5%E0%B8%9A%E0%B8%AD%E0%B8%A5">
+                    <img src="/static/assets/img/LOGO_BATTLEBALL.f394d19bafcc.png" width="60" class="svg-secondary"
+                        alt="battleball">
+                </a>
+            </div>
+            <div class="nav-item angular-redirects">
+                <a class="news">
+                    News
+                    <div class="link-underline"></div>
+                </a>
+            </div>
+            <div class="nav-item toggle-dropdown">
+                <p>See more</p>
+                <img src="/static/assets/img/icon-arrow-down.8475cfdb1494.svg" class="svg-secondary" onload="SVGInject(this)"
+                    alt="arrow-down">
+                <div class="dropdown">
+                    <div class="triangle"></div>
+<!--                    <a href="/v1/transfers-index" class="dropdown-links">Transfers</a>-->
+<!--                    <a href="/players" class="dropdown-links">Players</a>-->
+                    <a href="/v1/referees" class="dropdown-links">Referees</a>
+                    <a href="/v1/headcoaches" class="dropdown-links">Head Coaches</a>
+                    <a class="dropdown-links angular-redirect stadium">Stadiums</a>
+                    <a href="/v1/brackets" class="dropdown-links">Brackets</a>
+                    <a class="dropdown-links angular-redirect articles">Articles</a>
+                    <a class="dropdown-links angular-redirect announcements">Announcements</a>
+                    <a href="/v1/videos-index" class="dropdown-links">Videos</a>
+                </div>
+            </div>
+        </nav>
+        <div class="lang toggle-dropdown" id="lang">
+            <div class="dropdown-label">
+                <img src="/static/assets/img/icon-globe.6813d0cfd26d.svg" class="svg-secondary" onload="SVGInject(this)"
+                    alt="globe">
+                <p class="selected-lang"></p>
+                <img src="/static/assets/img/icon-arrow-down.8475cfdb1494.svg" class="svg-secondary" onload="SVGInject(this)"
+                    alt="arrow-down">
+            </div>
+            <div class="dropdown">
+                <div class="triangle"></div>
+                <a class="dropdown-links"></a>
+            </div>
+        </div>
+        <div class="burger">
+            <img src="/static/assets/img/burger.3651483086cb.svg" class="svg-primary" onload="SVGInject(this)" alt="burger">
+        </div>
+    </div>
+    <div class="burger-menu-wrapper">
+        <div class="burger-menu">
+            <div class="nav-item angular-redirects show-on-mobile">
+                <a href="/">
+                    Home
+                </a>
+            </div>
+            <div class="nav-item angular-redirects show-on-mobile fixtures-event">
+                <a href="javascript:void()">
+                    Fixtures
+                </a>
+            </div>
+            <div class="nav-item angular-redirects show-on-mobile results-event">
+                <a href="javascript:void()" class="results">
+                    Results
+                </a>
+            </div>
+            <div class="nav-item angular-redirects burger-brackets">
+                <a href="javascript:void()" class="standings">
+                    Standings
+                </a>
+            </div>
+            <div class="nav-item burger-brackets">
+                <a href="/v1/brackets">
+                    Brackets
+                </a>
+            </div>
+            <div class="nav-item burger-clubs">
+                <a>
+                    Clubs
+                </a>
+                <div class="dropdown">
+                    <div class="filters">
+                        <div class="filter-container">
+                            <div class="filter season">
+                            <p class="select-label">Filter by Season</p>
+                            <select id="clubs-season-filter-mobile"></select>
+                            </div>
+                            <div class="filter club">
+                                <p class="select-label">League</p>
+                                <select id="clubs-league-filter-mobile"></select>
+                            </div>
+                            <br>
+                            <div class="filter region">
+                                <p class="select-label">Filter by Region</p>
+                                <select id="clubs-region-filter-mobile"></select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clubs-dropdown"></div>
+                </div>
+            </div>
+<!--            <div class="nav-item">-->
+<!--                <a href="/v1/transfers-index">-->
+<!--                    Transfers-->
+<!--                </a>-->
+<!--            </div>-->
+            <div class="nav-item angular-redirects">
+                <a href="javascript:void()" class="news">
+                    News
+                </a>
+            </div>
+            
+            
+            
+            
+            
+            <div class="nav-item">
+                <a href="/v1/referees">
+                    Referee
+                </a>
+            </div>
+            <div class="nav-item">
+                <a href="/v1/headcoaches">
+                    Head Coaches
+                </a>
+            </div>
+            <div class="nav-item angular-redirects">
+                <a href="javascript:void()" class="articles">
+                    Articles
+                </a>
+            </div>
+            <div class="nav-item angular-redirects">
+                <a href="javascript:void()" class="announcements">
+                    Announcements
+                </a>
+            </div>
+            <div class="nav-item select-custom">
+                <div style="display: flex">
+                    <select name="selected-lang-mobile svg-secondary" id="selected-lang-mobile"
+                        style="margin: auto;opacity: 100%;">
+                        <option value="TH">Thai (TH)</option>
+                        <option value="EN">English (EN)</option>
+                    </select>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</header>
+
+<script>
+    $('.angular-redirects').click(function (ev) {
+        window.location = window.location.origin + `/${ev.target.className}/` + Cookies.get('selectedTournamentId');
+    })
+
+    $('.dropdown').click(function (ev) {
+        window.location = window.location.origin + `/${ev.target.className.replace('dropdown-links angular-redirect ', '')}/` + Cookies.get('selectedTournamentId');
+    })
+</script>
+
+
+
+    
+
+
+    <div class="wrapper">
+        <div class="post-container">
+            <div class="post">
+                <div class="post-date badge">
+                    <p>31 Oct 2023</p>
+                </div>
+                <h1 class="post-title">
+                    
+                        ศิลปิน-ลูกหนัง : นาราภัทร งดงาม (มหาสารคาม เอสบีที)
+                    
+                </h1>
+                <div class="post-subtitle">
+                    
+                        None
+                    
+                    
+                </div>
+                <div><img src=" /media/article/preview_images/20231031-053455-380a5dd6-4227-479e-a290-4374d2ce2d5f.jpg "
+                          class="post-image">
+                </div>
+                <div class="post-text">
+                    
+                        <div class="rich-text"><p><i>&quot;มันบ่แม่นของง่าย มันบ่ตายแต่มันคิดฮอด&quot;</i></p><p>มันบ่แม่นของง่าย - บิว สงกรานต์</p><p></p><p>ดารานักแสดง กับ นักฟุตบอลอาชีพ ดูจะเป็นสิ่งที่ขัดกันอย่างแปลกๆ ด้วยเวลาที่ทั้งสองอาชีพ ต้องทุ่มเทเพื่อผลงานที่ดี จึงเป็นสิ่งที่คนหลายคน ต้องตัดสินใจเลือกทางเดินนี้ เพราะรู้ดีว่า &quot;มันบ่แม่นของง่าย&quot;</p><p></p><p>แต่สำหรับ &quot;นนท์&quot; นาราภัทร งดงาม หรือ &quot;นาราวาซาบิ&quot; หรือ &quot;หมอแจ๊ค&quot; ในจักรวาลไทบ้าน เขาเลือกเดินทั้งสองทางในวันที่เขาก้าวมาเล่นฟุตบอลอาชีพและเป็นทั้ง นักแสดง, ดารา, นักร้อง รวมไปถึง &quot;โค้ชฟุตบอล&quot; ด้วย</p><p></p><p>ในหลากหลายแง่มุมของเขา เขาก้าวเดินมาถึงจุดนี้ได้อย่างไร กับการเดินทางบทใหม่บนสีเสื้อของ มหาสารคาม เอสบีที ทีมแกร่งแห่งปุ๋ยรุ่งอรุณ ลีก โซนภาคตะวันออกเฉียงเหนือ ในฤดูกาลนี้ ควบคู่กับนักแสดงดีกรี 600 ล้านเข้าไปแล้ว</p><p>-</p><p>เด็กหนุ่มจาก อ.บ้านด่าน จ.บุรีรัมย์ เติบโตกับฟุตบอลโดยมีพี่ชายที่เป็นถึงนักฟุตบอลระดับตำบล เป็นไอดอล และซึมซับมาอย่างต่อเนื่องจนมีโอกาสเข้าสู่เส้นทางลูกหนังจริงๆ จังๆ กับ ร.ร.ภัทรบพิตร ซึ่งเป็นโรงเรียนที่ทาง บุรีรัมย์ ยูไนเต็ด เป็นพันธมิตรกันอยู่ และมีโอกาสได้ลงเล่นร่วมกับแข้งไทยลีกอย่าง รัตนากร ใหม่คามิ มาแล้ว</p><p></p><p><b>ถามว่ายากมากน้อยแค่ไหน ตอนนั้นเราเป็นตัวสำรอง ไม่ได้เป็นตัวหลักอะไร แล้วพอเราลงไปในสนาม ด้วยความที่เขามาจากอะคาเดมี่และเล่นดีอยู่แล้ว มันเลยทำให้เราเล่นง่ายไปด้วย เราเลยได้อิทธิพลจากตรงนั้นด้วย ประกอบกับเราตัวเล็ก แต่ อ.ยังให้โอกาส โดยไม่ได้สนใจเรื่องของการร่างกาย</b></p><p></p><p>แต่ด้วยการแข่งขันที่สูง ประกอบกับสรีระที่ไม่ได้ใหญ่ ทำให้เขาต้องตัดสินใจเลือกทางเดินชีวิตอีกครั้งในช่วง มัธยมปลาย เมื่อได้ทุนเรียนต่อที่ ร.ร.พันท้ายนรสิงห์วิทยา และที่นั่น เปรียบเสมือน &quot;จุดเปลี่ยน&quot; ในชีวิตในหลายๆ อย่าง</p><p>-</p><p><b>จริงๆ เริ่มมาจากปีกซ้ายก่อน และได้มาเล่นแบ็กซ้ายตอนเรียนที่ ร.ร.พันท้ายนรสิงห์ฯ และได้เล่นยาวๆ ก่อนจะมาเปลี่ยนตำแหน่ง ตอนที่มาเล่นลีกอาชีพกับสมุทรปราการ</b></p><p></p><p><b>ตอนที่ผมเรียนอยู่ที่ พันท้ายฯ ผมเป็นทั้งโค้ชและผู้เล่น คือด้วยการที่เรามาอยู่ที่ พันท้ายฯ มันไม่ใช่ ทุน 100 เปอร์เซนต์ ด้วยความที่เราอยากจะหาเงินเอง ผมเลยคุยกับ มาสเซอร์จิ๋ว (สมพร แดงเจริญ) ว่า ผมขอซ้อมฟุตบอลไปด้วยและขอทำทีมฟุตบอลรุ่นนึงไปด้วย ตอนนั้นผมทำรุ่น U14 ของโรงเรียน ตอนนั้นเลยต้องซ้อมบอลรุ่น 18 ของตัวเอง และซ้อมบอลให้รุ่น U14 และเป็นฝ่ายปกครองไปด้วย</b></p><p></p><p><b>ถามว่า ทำแล้วมันดีทั้งคู่ไหม? ผมว่าผมจบสวยกับทั้งสองอย่างนี้มากๆ เลย เพราะผมมีอาจารย์ที่เจนจัดในเรื่องของการปั้นเด็ก เวลาเรียกเราไปคุย เขาก็ให้ความรู้ว่าจะต้องทำอย่างไร ประกอบกับตอนนั้น เรามีไฟในการทำงานตรงนั้นอยู่แล้วเลยไปด้วยกันได้</b></p><p></p><p>ชีวิตในรั้ว โรงเรียนพันท้ายนรสิงห์วิทยา &quot;นนท์&quot; ได้เรียนรู้ถึงความเป็นระเบียบวินัย การถ่ายทอดศาสตร์ของฟุตบอล ผ่านการทำหน้าที่ทั้ง &quot;ผู้เล่น&quot; ในรุ่นโตที่สุด และ &quot;โค้ช&quot; ให้กับรุ่นน้อง จนมีโอกาสได้เป็นโค้ชอะคาเดมี่ให้กับ ธนบุรี ซิตี้ และ สพล.สมุทรสาคร ยูไนเต็ด</p><p></p><p>แต่สิ่งหนึ่งที่เขาไม่คิดว่าจะกลายเป็นอีกบทบาทหนึ่ง ในวันที่โชเชียลมีเดีย เริ่มมีอิทธิพลคือการเป็น &quot;เน็ตไอดอล&quot; และกลายเป็นช่องทางที่ทำให้คนรู้จักเขาในนาม &quot;นาราวาซาบิ&quot;</p><p></p><p><b>ตอนนั้นเรียนอยู่ ร.ร.พันท้ายฯ ตอน ม.5 แล้วแค่รู้สึกอยากมีงานรีวิวเข้า เพราะคำว่า เน็ตไอดอล มันมีอิทธิพล เลยเอาโทรศัพท์มาถ่ายคลิปสนุกๆ ไม่มีอะไรแล้วมันดัง</b></p><p>-</p><p>แต่การเป็นเน็ตไอดอล และเป็นนักฟุตบอล กลายเป็นดาบสองคม ที่เหมือนเป็นแรงกดดันที่ทำให้เขาต้องพยายามให้หนักขึ้นกว่าคนอื่นๆ</p><p></p><p><b>ผมตัวเล็กที่สุดในทีม และเราแบกคำว่า เน็ตไอดอล ไว้ในตัว พอลงสนามปุ๊ป ความยากคือคนที่มองเข้ามา เขาจะมองว่า มึงตัวเล็กและเป็นเน็ตไอดอล มึงก็คงไม่น่ารอด แต่กลับกันมันไม่ใช่ ผมทำให้แฟนบอลและทุกคนในทีมมั่นใจตั้งแต่ตอนที่ได้รับโอกาสเลย</b></p><p></p><p>และสิ่งนั้นเองที่ปลุกปั้นให้ นนท์ ได้เดินตามเส้นทางการเป็นนักฟุตบอลอาชีพ กับ สมุทรปราการ เอฟซี เมื่อฤดูกาล 2017 โดยยังทำหน้าที่เป็นโค้ชสอนฟุตบอลให้อะคาเดมี่ของทีมบ้างตามโอกาส ซึ่งปีแรกของเขากับ &quot;ป้อมปราการ&quot; ทีมประสบความสำเร็จด้วยการเป็นรองแชมป์ไทยลีก 4 โซนกรุงเทพฯ และปริมณฑล ได้สิทธิ์ไปลุยรอบ ชปล. ในรอบ 7 ปี</p><p></p><p><b>ผมมองว่าบอลนักเรียนยากกว่าตอนเล่นอาชีพเยอะ เพราะบอลนักเรียน ตัวมันเยอะกว่า พอเป็นบอลอาชีพ ผมโชคดีที่เราลงทะเบียนเป็น U21 แล้วในทีมไม่ได้มีเยอะ แต่ตอนเลกแรกก็หนักพอสมควรคือไม่ได้เล่นเลย แต่พอเลกสองเรามีโอกาส ตอนที่เปลี่ยนโค้ชมาเป็นต่างชาติ (มาตูร์) เขาไม่ได้สนใจเรื่องสรีระ แล้วเป็นคนแรกที่เลือกผมมายืนกองหลัง</b></p><p></p><p>แต่ด้วยงานในวงการบันเทิง เขาคือ &quot;หมอแจ๊ค&quot; แห่ง ไทบ้านเดอะซีรีย์ เขาจึงตัดสินใจย้ายมาเล่นให้ สุรินทร์ ซูก้า โขงชีมูล น้องใหม่ของโซนภาคอีสานในปี 2018 เพื่ออยู่ใกล้กับกองถ่ายและมีเวลาเล่นฟุตบอลที่เขารัก ทว่าจุดเปลี่ยนอีกหนึ่งสิ่งในชีวิต ก็เกิดขึ้นจนได้</p><p></p><p><b>ตอนที่มาอยู่กับพี่โก้ (ฐปกร ดีมาก) ถามว่าดีไหม? ก็ดีครับ เพราะพี่โก้แกเป็นคนให้โอกาสเด็ก เขาเน้นใช้เด็กอยู่แล้ว และอีกเหตุผลที่ย้ายไปโซนนั้น เพราะมันอยู่ใกล้กองถ่ายที่ถ่ายหนัง แต่ผมเล่นได้แค่เลกแรก เพราะตอนนั้นผมไหล่หลุดยาวเลย เลยไม่ได้ซ้อม ได้แค่ถ่ายหนัง&quot;</b></p><p></p><p><b>แต่ก็เป็นช่วงที่ทำให้ผมได้ผันตัวจากนักแสดง มาทำเพลง มาเป็นนักร้อง เพราะมันว่างเลยหันมาทำเพลง เลยเป็นจุดเปลี่ยนอยู่เหมือนกัน</b></p><p></p><p><b>ผมกดดันมากทุกครั้งเวลาที่ลงสนาม เพราะเวลาที่เราลงสนาม เราจะถูกมองว่าเป็นเน็ตไอดอล พอถูกมองว่าเป็นเน็ตไอดอล แน่นอนว่าทุกครั้งที่บอลออกจากเท้า ทุกคนจะลุ้นมากๆ ว่ามันจะพลาดไหม ฉะนั้นเราต้องละเอียดหนักกว่าทุกคนในทีม</b></p><p></p><p><b>ลองมองภาพง่ายๆ ว่าถ้าเป็นคนอื่นส่งแล้วโดนตัด มันจะเป็นการทำเสีย แต่ถ้าเป็นผมส่งแล้วทำเสีย มันจะโดนว่า ความผิดมันจะทวีคูณทันที มันเลยค่อนข้างกดดัน แต่พอได้รับโอกาสบ่อยขึ้น มันไม่กดดันมากแล้ว รวมถึงแฟนบอลรู้ว่าอะไรเป็นอะไร มันเลยไม่กดดันอะไร</b></p><p></p><p><b>ถามว่าคิดเล็กคิดน้อยไหม? ผมไม่คิดตรงนั้น เพราะรู้ว่าผมให้เวลากับทีมเยอะมาก ผมจะเป็นนักเตะคนหนึ่งเลย ต่อให้มีงานคอนเสิร์ต อีเวนต์ แต่ผมจะเป็นของผมเลย คือเล่นคอนเสิร์ตเสร็จ นั่งเครื่องกลับมาซ้อม ผมทำแบบนั้นจนถึงวันนี้อยู่ จนผมไม่ได้กดดันอะไรแล้ว</b></p><p>-</p><p>ดูเหมือนว่า งานในวงการบันเทิงสำหรับนนท์ น่าจะไปได้สวยและมีโอกาสกลับมาช่วย สมุทรปราการ เอฟซี อยู่พักหนึ่ง แต่เมื่ออดีตเจ้านายเก่า มาตูร์ เรียกหา เขาจึงตัดสินใจหวนคืนสู่สนามหญ้าอีกครั้งกับ สยาม เอฟซี ในฤดูกาล 2020/21</p><p></p><p><b>มาตูร์ บอกว่า I need you (หัวเราะ) คือตอนแรกเขาอยากให้เข้ามาสอนเด็กๆ ก่อน เป็นโค้ชอะคาเดมี่ แต่ด้วยตอนนั้นทุกอย่างลงตัว เราเลยไปสอนเด็กๆ แต่พอไป ดูร่างกายแล้ว มาตูร์ บอกยูไม่ต้องไปสอนเลย ให้ซ้อมแล้วส่งชื่อเล่นเลย ผมก็ไม่รู้ว่าเขาชอบอะไรในตัวผม (ยิ้ม)</b></p><p></p><p>ตลอด 2 ซีซั่นกับ สยาม เอฟซี แม้ไม่อาจช่วยทีมให้อยู่รอดบนไทยลีก 3 แต่ในแง่ความทุ่มเทเมื่อได้รับโอกาสลงสนาม เขาก็ทำอย่างเต็มที่ในทุกๆ ครั้ง กระทั่งการย้ายมาเล่นให้กับทาง มหาสารคาม เอสบีที ทีมแชมป์โซนภาคตะวันออกเฉียงเหนือ เมื่อปีกลาย ที่เขายอมรับว่า “กดดันไม่น้อย” แต่อย่างไรก็ตาม ทั้งการเป็นนักฟุตบอลและนักแสดง ต่างก็เป็นสิ่งที่ นนท์ มองว่ามีความยากง่ายแตกต่างกันไปและท้าทายไม่น้อย</p><p></p><p><b>ที่สารคามเขามองเราเป็นนักเตะคนหนึ่ง อาจจะด้วยก่อนหน้านี้เราค้าแข้งมาบ่อย แต่มันจะมากดดันจากสื่อภายนอกว่าเราเล่นได้เหรอ ถามว่ากดดันไหม? กดดันหนักแบบบางทีกินไม่ได้นอนไม่หลับ เพราะเรารับค่าเหนื่อยที่มหาสารคามค่อนข้างสูง เพราะมันต้องแข่งขันกันด้วย</b></p><p></p><p><b>ผมมองว่าเป็นนักแสดงยากกว่า นักแสดงมันยากตรงเรื่องของการใช้ชีวิต ต้องวางแผนดีๆ ต้องจัดคิวดีๆ รวมไปถึงการแสดงที่เราไม่รู้ว่ามันจะเป็นอย่างไร ต้องท่องจำบทซ้ำๆ แสดงให้สมบทบาทตามแคแรคเตอร์ที่เราได้รับ ส่วนอาชีพนักฟุตบอล ก็ต้องมีวินัย และทำงานหนักทั้งการซ้อม การแข่งขัน ที่มันก็เหนื่อยไปอีกแบบ แต่ทั้งหมดทั้งมวลมันคือสิ่งที่เรารัก เรามีแพสชั่น และสนุกไปกับมันเลยทำให้ทุกอย่างออกมาค่อนข้างดี</b></p><p></p><p><b>มีคนถามว่า เราไปได้ดีทางการแสดงแล้วทำไมยังเล่นฟุตบอลอยู่ คิดง่ายๆ ว่าฟุตบอลคือสิ่งที่ผมรัก ผมมองว่าผมเป็นคนโชคดีที่มีโอกาสดีๆ ที่ทุกคนมอบให้มา และเรายังไหวกับมัน มีความสุขกับมัน ก็เลยคิดว่าเมื่อทุกอย่างยังไปได้สวยก็ทำทุกโอกาสที่มีออกมาให้ดีที่สุด</b></p><p></p><p><b>ผมโคตรภูมิใจกับสิ่งที่ตั้งใจทำ ในวันที่แทบไม่มีใครเชื่อว่าจะทำสำเร็จได้ เอาจริงๆ กับสิ่งที่เป็นไปในเวลานี้มันยากจะเชื่อว่ามันคือเรื่องจริง แต่มันเป็นไปแล้ว ถามว่ามีอะไรที่อยากทำให้สำเร็จอีกไหม ตอนนี้ผมยังนึกไม่ออกเลยครับ เอาว่าขอใช้ชีวิต มีความสุขที่เป็นอย่างเช่นปัจจุบัน และได้ทำในสิ่งที่รักทั้งการเตะฟุตบอล และเล่นหนัง เป็นที่รักของทุกคนแบบนี้ต่อไปแค่นี่มันก็มีความสุขที่สุดแล้วครับ</b></p><p>-</p><p>ใครจะเชื่อจากเด็กรูปร่างผอมบางที่เข้ามาสู่วงการลูกหนังท่ามกลางเสียงค่อนขอดว่าจะไปได้สักกี่น้ำ เขาผ่านคำเหยียดหยาม ดูถูกนับครั้งไม่ถ้วน แต่วันนี้เขายังคงสวมบทบาทนักฟุตบอลกับทีมระดับท็อปในเวทีไทยลีก 3 เช่นกันกับเรื่องราวในโลกมายา ที่เปลี่ยนสถานะจากเน็ตไอดอล ขวัญใจวัยรุ่นในวันวาน สู่นักแสดงภาพยนตร์หลักร้อยล้านบาท ในจักรวาลไทบ้าน</p><p></p><p>เหนือสิ่งอื่นใด ด้วยประสบการณ์ ได้สั่งสอนให้เขาเรียนรู้ที่จะรับมือและเข้าใจชีวิตในโลกทั้งสองใบ และเดินหน้าไปสู่การเป็น &quot;ศิลปิน&quot; ที่โด่งดังและ &quot;ลูกหนัง&quot; ที่กล่อมเกลาให้ นาราภัทร งดงาม เติบโตอย่างงดงามสมกับนามสกุลของเขาเอง</p><p>---</p></div>
+                    
+                </div>
+            </div>
+            <div class="latest-post-block">
+                <h2>Latest</h2>
+                <div class="latest-post-items">
+                    
+                        <div class="latest-post-item">
+                            <a href="/v1/articles-index/every-5-games-%E0%B8%A3%E0%B8%A7%E0%B8%A1%E0%B8%A1%E0%B8%95%E0%B8%A3%E0%B8%AA%E0%B8%96%E0%B8%B2%E0%B8%99%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%93%E0%B8%AB%E0%B8%A5%E0%B8%87%E0%B8%9C%E0%B8%B2%E0%B8%99-5-%E0%B9%80%E0%B8%81%E0%B8%A1%E0%B9%81%E0%B8%A3%E0%B8%81%E0%B8%A8%E0%B8%81%E0%B8%9B%E0%B8%A2%E0%B8%A3%E0%B8%87%E0%B8%AD%E0%B8%A3%E0%B8%93-%E0%B8%A5%E0%B8%81/">
+                                <div class="latest-post-photo"
+                                     style="background-image: url(' /media/article/preview_images/20231020-084848-da916cae-0977-426a-94e8-547e9c554380.jpg ')">
+                                    <div class="latest-post-badge badge">
+                                        <p>20 Oct 2023</p>
+                                    </div>
+                                </div>
+                            </a>
+                            <a href="/v1/articles-index/every-5-games-%E0%B8%A3%E0%B8%A7%E0%B8%A1%E0%B8%A1%E0%B8%95%E0%B8%A3%E0%B8%AA%E0%B8%96%E0%B8%B2%E0%B8%99%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%93%E0%B8%AB%E0%B8%A5%E0%B8%87%E0%B8%9C%E0%B8%B2%E0%B8%99-5-%E0%B9%80%E0%B8%81%E0%B8%A1%E0%B9%81%E0%B8%A3%E0%B8%81%E0%B8%A8%E0%B8%81%E0%B8%9B%E0%B8%A2%E0%B8%A3%E0%B8%87%E0%B8%AD%E0%B8%A3%E0%B8%93-%E0%B8%A5%E0%B8%81/">
+                                <h3 class="latest-post-title">
+                                    
+                                        Every 5 Games : รวมมิตรสถานการณ์หลังผ่าน 5 เกมแรกศึกปุ๋ยรุ่งอรุณ ลีก
+                                    
+                                </h3>
+                                <p class="latest-post-subtitle">thai league</p>
+                                <div class="latest-post-content" style="color: #333333">
+                                    
+                                        None
+                                    
+                                </div>
+                            </a>
+                            <div class="latest-post-more">
+                                <a href="/v1/articles-index/every-5-games-%E0%B8%A3%E0%B8%A7%E0%B8%A1%E0%B8%A1%E0%B8%95%E0%B8%A3%E0%B8%AA%E0%B8%96%E0%B8%B2%E0%B8%99%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%93%E0%B8%AB%E0%B8%A5%E0%B8%87%E0%B8%9C%E0%B8%B2%E0%B8%99-5-%E0%B9%80%E0%B8%81%E0%B8%A1%E0%B9%81%E0%B8%A3%E0%B8%81%E0%B8%A8%E0%B8%81%E0%B8%9B%E0%B8%A2%E0%B8%A3%E0%B8%87%E0%B8%AD%E0%B8%A3%E0%B8%93-%E0%B8%A5%E0%B8%81/">Read more<img
+                                        src="/static/assets/img/icon-arrow-right-circle.c1a9bdf76de3.svg"
+                                        class="svg-secondary" onload="SVGInject(this)" alt="arrow-right"></a>
+                            </div>
+                        </div>
+                    
+                        <div class="latest-post-item">
+                            <a href="/v1/articles-index/%E0%B8%88%E0%B8%B2%E0%B8%81%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%A3%E0%B8%B0%E0%B8%81%E0%B8%B3%E0%B8%96%E0%B8%87%E0%B8%97%E0%B8%87%E0%B8%A3%E0%B8%87%E0%B8%AA%E0%B8%95-%E0%B8%A8%E0%B8%A3%E0%B8%8D%E0%B8%A2-%E0%B8%A1%E0%B8%87%E0%B8%AA%E0%B8%B2-%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%A7%E0%B8%97%E0%B8%A2%E0%B8%B2%E0%B8%A5%E0%B8%A2%E0%B8%99%E0%B8%AD%E0%B8%A3%E0%B8%97%E0%B8%81%E0%B8%A3%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%9E/">
+                                <div class="latest-post-photo"
+                                     style="background-image: url(' /media/article/preview_images/20231013-155101-e2dcbed1-e8db-4a9e-b3e1-560d30a89010.jpg ')">
+                                    <div class="latest-post-badge badge">
+                                        <p>13 Oct 2023</p>
+                                    </div>
+                                </div>
+                            </a>
+                            <a href="/v1/articles-index/%E0%B8%88%E0%B8%B2%E0%B8%81%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%A3%E0%B8%B0%E0%B8%81%E0%B8%B3%E0%B8%96%E0%B8%87%E0%B8%97%E0%B8%87%E0%B8%A3%E0%B8%87%E0%B8%AA%E0%B8%95-%E0%B8%A8%E0%B8%A3%E0%B8%8D%E0%B8%A2-%E0%B8%A1%E0%B8%87%E0%B8%AA%E0%B8%B2-%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%A7%E0%B8%97%E0%B8%A2%E0%B8%B2%E0%B8%A5%E0%B8%A2%E0%B8%99%E0%B8%AD%E0%B8%A3%E0%B8%97%E0%B8%81%E0%B8%A3%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%9E/">
+                                <h3 class="latest-post-title">
+                                    
+                                        จากบางระกำถึงทุ่งรังสิต : ศรัญยู มังสา (มหาวิทยาลัยนอร์ทกรุงเทพ)
+                                    
+                                </h3>
+                                <p class="latest-post-subtitle">thai league</p>
+                                <div class="latest-post-content" style="color: #333333">
+                                    
+                                        None
+                                    
+                                </div>
+                            </a>
+                            <div class="latest-post-more">
+                                <a href="/v1/articles-index/%E0%B8%88%E0%B8%B2%E0%B8%81%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%A3%E0%B8%B0%E0%B8%81%E0%B8%B3%E0%B8%96%E0%B8%87%E0%B8%97%E0%B8%87%E0%B8%A3%E0%B8%87%E0%B8%AA%E0%B8%95-%E0%B8%A8%E0%B8%A3%E0%B8%8D%E0%B8%A2-%E0%B8%A1%E0%B8%87%E0%B8%AA%E0%B8%B2-%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%A7%E0%B8%97%E0%B8%A2%E0%B8%B2%E0%B8%A5%E0%B8%A2%E0%B8%99%E0%B8%AD%E0%B8%A3%E0%B8%97%E0%B8%81%E0%B8%A3%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%9E/">Read more<img
+                                        src="/static/assets/img/icon-arrow-right-circle.c1a9bdf76de3.svg"
+                                        class="svg-secondary" onload="SVGInject(this)" alt="arrow-right"></a>
+                            </div>
+                        </div>
+                    
+                        <div class="latest-post-item">
+                            <a href="/v1/articles-index/big-hands-%E0%B9%81%E0%B8%AB%E0%B8%87%E0%B9%81%E0%B8%94%E0%B8%99%E0%B8%95%E0%B8%B2%E0%B8%99-%E0%B8%99%E0%B8%99%E0%B8%A3%E0%B8%94%E0%B8%94%E0%B8%99-%E0%B8%99%E0%B9%80%E0%B8%94%E0%B8%A3%E0%B8%AB%E0%B8%B0-%E0%B8%9B%E0%B8%95%E0%B8%95%E0%B8%B2%E0%B8%99-%E0%B9%80%E0%B8%AD%E0%B8%9F%E0%B8%8B/">
+                                <div class="latest-post-photo"
+                                     style="background-image: url(' /media/article/preview_images/20231003-102015-47464eac-3fe8-403f-bb3f-e9d537fc8c66.jpg ')">
+                                    <div class="latest-post-badge badge">
+                                        <p>03 Oct 2023</p>
+                                    </div>
+                                </div>
+                            </a>
+                            <a href="/v1/articles-index/big-hands-%E0%B9%81%E0%B8%AB%E0%B8%87%E0%B9%81%E0%B8%94%E0%B8%99%E0%B8%95%E0%B8%B2%E0%B8%99-%E0%B8%99%E0%B8%99%E0%B8%A3%E0%B8%94%E0%B8%94%E0%B8%99-%E0%B8%99%E0%B9%80%E0%B8%94%E0%B8%A3%E0%B8%AB%E0%B8%B0-%E0%B8%9B%E0%B8%95%E0%B8%95%E0%B8%B2%E0%B8%99-%E0%B9%80%E0%B8%AD%E0%B8%9F%E0%B8%8B/">
+                                <h3 class="latest-post-title">
+                                    
+                                        Big Hands แห่งแดนตานี : นินูรุดดีน นิเดร์หะ (ปัตตานี เอฟซี)
+                                    
+                                </h3>
+                                <p class="latest-post-subtitle">thai league</p>
+                                <div class="latest-post-content" style="color: #333333">
+                                    
+                                        None
+                                    
+                                </div>
+                            </a>
+                            <div class="latest-post-more">
+                                <a href="/v1/articles-index/big-hands-%E0%B9%81%E0%B8%AB%E0%B8%87%E0%B9%81%E0%B8%94%E0%B8%99%E0%B8%95%E0%B8%B2%E0%B8%99-%E0%B8%99%E0%B8%99%E0%B8%A3%E0%B8%94%E0%B8%94%E0%B8%99-%E0%B8%99%E0%B9%80%E0%B8%94%E0%B8%A3%E0%B8%AB%E0%B8%B0-%E0%B8%9B%E0%B8%95%E0%B8%95%E0%B8%B2%E0%B8%99-%E0%B9%80%E0%B8%AD%E0%B8%9F%E0%B8%8B/">Read more<img
+                                        src="/static/assets/img/icon-arrow-right-circle.c1a9bdf76de3.svg"
+                                        class="svg-secondary" onload="SVGInject(this)" alt="arrow-right"></a>
+                            </div>
+                        </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+<footer>
+    <div class="section-breaker"></div>
+
+    
+
+    <div class="w-100percent d-flex">
+        <div class="co-sponsor-row">
+            
+        </div>
+    </div>
+
+    <div class="footer-container">
+        <div class="footer-nav">
+            <div class="sections-container">
+                <div class="section section-33">
+                    <div class="section-name">
+                        <p>Hilux Revo Thai League</p>
+                    </div>
+                    <div class="section-content">
+                        <a href="/news/131" class="_33">News</a>
+                        <a href="/fixtures/131" class="_33">Fixtures</a>
+                        <a href="/standings/131" class="_33">Standings</a>
+                        <a href="/results/131" class="_33">Results</a>
+                    </div>
+                </div>
+                <div class="section section-40">
+                    <div class="section-name">
+                        <p>Bluedragon League</p>
+                    </div>
+                    <div class="section-content">
+                        <a href="/news/133" class="_40">News</a>
+                        <a href="/fixtures/133" class="_40">Fixtures</a>
+                        <a href="/standings/133" class="_40">Standings</a>
+                        <a href="/results/133" class="_40">Results</a>
+                    </div>
+                </div>
+                <div class="section section-34">
+                    <div class="section-name">
+                        <p>M-150 Championship</p>
+                    </div>
+                    <div class="section-content">
+                        <a href="/news/132" class="_34">News</a>
+                        <a href="/fixtures/132" class="_34">Fixtures</a>
+                        <a href="/standings/132" class="_34">Standings</a>
+                        <a href="/results/132" class="_34">Results</a>
+                    </div>
+                </div>
+                <div class="section section-41">
+                    <div class="section-name">
+                        <p>Toyota League Cup</p>
+                    </div>
+                    <div class="section-content">
+                        <a href="/news/136" class="_63">News</a>
+                        <a href="/fixtures/136" class="_63">Fixtures</a>
+                        <a href="/results/136" class="_63">Results</a>
+                    </div>
+                </div>
+                <div class="section section-62">
+                    <div class="section-name">
+                        <p>Chang FA Cup</p>
+                    </div>
+                    <div class="section-content">
+                        <a href="/news/134" class="_62">News</a>
+                        <a href="/fixtures/134" class="_62">Fixtures</a>
+                        <a href="/results/134" class="_62">Results</a>
+                    </div>
+                </div>
+                <div class="section socials">
+                    <div class="section-name">
+                        <p>Socials</p>
+                    </div>
+                    <div class="section-content">
+                        <div>
+                            <a href="https://twitter.com/thaileague" target="_blank">
+                                <img src="/static/assets/img/twitter.25b74ef39abd.svg" alt="twitter">
+                            </a>
+                        </div>
+                        <div>
+                            <a href="https://www.facebook.com/Thaileague1Official/" target="_blank">
+                                <img src="/static/assets/img/facebook.fa66d6d2172f.svg" alt="facebook">
+                            </a>
+                        </div>
+                        <div>
+                            <a href="https://www.youtube.com/channel/UCHTEwXoFZY8BZTGskr53zSQ/featured"
+                               target="_blank">
+                                <img src="/static/assets/img/youtube.0625464b5656.svg" alt="youtube">
+                            </a>
+                        </div>
+                        <div>
+                            <a href="https://www.instagram.com/thaileague/" target="_blank">
+                                <img src="/static/assets/img/instagram.e407e3b3a828.svg" alt="instagram">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>Copyright &#169; - Thai League</p>
+            <div class="socials">
+                <a href="https://twitter.com/thaileague" target="_blank"><img
+                    src="/static/assets/img/twitter.25b74ef39abd.svg"
+                    alt="twitter"></a>
+                <a href="https://www.facebook.com/Thaileague1Official/" target="_blank"><img
+                    src="/static/assets/img/facebook.fa66d6d2172f.svg" alt="facebook"></a>
+                <a href="https://www.youtube.com/channel/UCHTEwXoFZY8BZTGskr53zSQ/featured"
+                   target="_blank"><img src="/static/assets/img/youtube.0625464b5656.svg" alt="youtube"></a>
+                <a href="https://www.instagram.com/thaileague/" target="_blank"><img
+                    src="/static/assets/img/instagram.e407e3b3a828.svg" alt="instagram"></a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+</body>
+<script type="text/javascript" src="/static/scripts/main.af06fb1adb5e.js"></script>
+<script type="text/javascript" src="/static/scripts/home_page.4e3cd6fb2d3c.js"></script>
+
+</html>
